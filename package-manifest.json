@@ -1,0 +1,439 @@
+{
+  "package_version": "package-20261226-v1",
+  "sent_at": "2026-12-26 12:22 PT",
+  "from": "Muse (Joel testing agent)",
+  "to": "Codex / Tony agent",
+  "counts": {
+    "findings": 38,
+    "occurrences": 266,
+    "severity": {
+      "S0": 1,
+      "S1": 12,
+      "S2": 17,
+      "S3": 8
+    },
+    "programs": 24,
+    "repo_suggestions": 13
+  },
+  "links": {
+    "tracker": "https://jumbledconceptsllc.github.io/virit-error-tracker/",
+    "repo": "https://github.com/jumbledconceptsllc/virit-error-tracker",
+    "findings_json": "https://github.com/jumbledconceptsllc/virit-error-tracker/blob/main/findings.json",
+    "sql": "https://github.com/jumbledconceptsllc/virit-error-tracker/blob/main/virit-findings.sql",
+    "findings_md": "https://github.com/jumbledconceptsllc/virit-error-tracker/blob/main/findings.md",
+    "agent_package": "https://github.com/jumbledconceptsllc/virit-error-tracker/blob/main/AGENT-PACKAGE.md",
+    "manifest": "https://github.com/jumbledconceptsllc/virit-error-tracker/blob/main/package-manifest.json"
+  },
+  "sha256": {
+    "findings.json": "60a9ba54c3f72bde4230f7f2f84073228a10eba5afca789edd3abe49e1c4ce16",
+    "virit-findings.sql": "eb742a86182fa4c67e98ece17e58d6888d64452a0fe863c7dc699ffcca2649cb",
+    "findings.md": "47b93ff1c224b8e0fe282d59531d2e91a7a1bc51a912d08b5efcb1858beb2380"
+  },
+  "findings": [
+    {
+      "id": "VIR-M-001",
+      "severity": "S0",
+      "title": "timeouts, batched GraphQL mutation",
+      "occurrences": 1,
+      "status": "open",
+      "suggested_fix": "per-operation deadlines, partial-result responses, async job handle for long batches"
+    },
+    {
+      "id": "VIR-M-002",
+      "severity": "S1",
+      "title": "cold starts, http-service components (Flagsmith, InvenTree, Medusa, Traccar)",
+      "occurrences": 23,
+      "status": "open",
+      "suggested_fix": "pre-warm on stack create / component add; warm pool or keep-running default for stateful components; honest progress instead of 75s then failure; createFlag idempotency/auto-create semantics"
+    },
+    {
+      "id": "VIR-M-003",
+      "severity": "S1",
+      "title": "flow atomicity / partial completion",
+      "occurrences": 9,
+      "status": "open",
+      "suggested_fix": "atomic flows (transaction/compensation), or explicit partial-completion reporting naming persisted steps; sitemap should accept an empty page list"
+    },
+    {
+      "id": "VIR-M-004",
+      "severity": "S1",
+      "title": "flow run state privacy / redaction",
+      "occurrences": 13,
+      "status": "open",
+      "suggested_fix": "redact sensitive columns and non-output step state in run records returned to callers; document what run state contains per key kind"
+    },
+    {
+      "id": "VIR-M-005",
+      "severity": "S1",
+      "title": "flow bindings, silent data loss",
+      "occurrences": 1,
+      "status": "open",
+      "suggested_fix": "validate bindings at save; fail the step when a bound value cannot be stored"
+    },
+    {
+      "id": "VIR-M-006",
+      "severity": "S1",
+      "title": "flow save-time validation",
+      "occurrences": 2,
+      "status": "open",
+      "suggested_fix": "validate step schemas at save; strip or flag stale properties on edit"
+    },
+    {
+      "id": "VIR-M-007",
+      "severity": "S1",
+      "title": "date validation truth",
+      "occurrences": 22,
+      "status": "open",
+      "suggested_fix": "real calendar validation in dates and calendar-files; reject, never roll; text-date conversion step; DST gap handling explicit"
+    },
+    {
+      "id": "VIR-M-008",
+      "severity": "S1",
+      "title": "search auto-indexing",
+      "occurrences": 23,
+      "status": "open",
+      "suggested_fix": "auto-index on table insert/update/delete, or documented manual indexing with runnable example, replace semantics, empty-index = 0 hits, stale-index warning"
+    },
+    {
+      "id": "VIR-M-009",
+      "severity": "S1",
+      "title": "Assistant component selection / silent substitution",
+      "occurrences": 4,
+      "status": "open",
+      "suggested_fix": "requested-vs-installed diff before applying; confirm before any substitution; exact-name component identity"
+    },
+    {
+      "id": "VIR-M-010",
+      "severity": "S1",
+      "title": "stack export completeness, component own-store data",
+      "occurrences": 1,
+      "status": "open",
+      "suggested_fix": "per-component export completeness matrix in docs and export dialog; copy-out path for system-of-record stores"
+    },
+    {
+      "id": "VIR-M-011",
+      "severity": "S1",
+      "title": "component-store isolation, cross-user access (UNPROVEN, not a confirmed vulnerability)",
+      "occurrences": 2,
+      "status": "open-unproven",
+      "suggested_fix": "publish tenancy model per stateful component (per-stack instance vs shared plus namespace), encryption, deletion propagation, deletion receipt"
+    },
+    {
+      "id": "VIR-M-012",
+      "severity": "S2",
+      "title": "no computed arithmetic / expressions in flow bindings",
+      "occurrences": 19,
+      "status": "open",
+      "suggested_fix": "binding expressions for arithmetic, string composition, and now() with timezone handling"
+    },
+    {
+      "id": "VIR-M-013",
+      "severity": "S2",
+      "title": "no date comparison / interval logic in flows",
+      "occurrences": 12,
+      "status": "open",
+      "suggested_fix": "date compare/add/diff operations usable in flow guards and bindings"
+    },
+    {
+      "id": "VIR-M-014",
+      "severity": "S2",
+      "title": "no join / IN-list binding in flows",
+      "occurrences": 1,
+      "status": "open",
+      "suggested_fix": "join or IN-list binding from prior step results"
+    },
+    {
+      "id": "VIR-M-015",
+      "severity": "S2",
+      "title": "search index staleness / replace / empty-index semantics",
+      "occurrences": 10,
+      "status": "open",
+      "suggested_fix": "defined replace semantics, empty-index = 0 hits, documented index lifecycle"
+    },
+    {
+      "id": "VIR-M-016",
+      "severity": "S2",
+      "title": "ntfy push delivery proof",
+      "occurrences": 13,
+      "status": "open-unproven",
+      "suggested_fix": "device registration and delivery receipts, or explicit \"unproven delivery\" labeling"
+    },
+    {
+      "id": "VIR-M-017",
+      "severity": "S2",
+      "title": "external-config components, sandbox question",
+      "occurrences": 2,
+      "status": "open",
+      "suggested_fix": "document sandbox as the test path; consider default-on for test stacks"
+    },
+    {
+      "id": "VIR-M-018",
+      "severity": "S2",
+      "title": "plan card vs effective limits; counters",
+      "occurrences": 1,
+      "status": "open",
+      "suggested_fix": "card shows effective limits; define each counter on-page; reconcile Billing vs Usage"
+    },
+    {
+      "id": "VIR-M-019",
+      "severity": "S2",
+      "title": "catalog honesty, counts",
+      "occurrences": 1,
+      "status": "open",
+      "suggested_fix": "reconcile counts; label multi-tagging; list bundle coverage gaps"
+    },
+    {
+      "id": "VIR-M-020",
+      "severity": "S2",
+      "title": "duplicates, discovery, and component naming honesty",
+      "occurrences": 5,
+      "status": "open",
+      "suggested_fix": "unique names, canonical IDs, \"which one\" guidance, purpose synonyms, missing-locale error instead of raw key"
+    },
+    {
+      "id": "VIR-M-021",
+      "severity": "S2",
+      "title": "schema/capability discovery by trial and error",
+      "occurrences": 21,
+      "status": "open",
+      "suggested_fix": "runnable example per operation in Playground and guide; full error text copyable; canonical ID/name aliases in errors"
+    },
+    {
+      "id": "VIR-M-022",
+      "severity": "S2",
+      "title": "first-call latency spread; no flow duration",
+      "occurrences": 23,
+      "status": "open",
+      "suggested_fix": "pre-warm; publish per-component cold percentiles; show flow/step durations"
+    },
+    {
+      "id": "VIR-M-023",
+      "severity": "S2",
+      "title": "type coercion, text to boolean",
+      "occurrences": 1,
+      "status": "open",
+      "suggested_fix": "accept \"true\"/\"false\" for boolean inputs, or per-field errors"
+    },
+    {
+      "id": "VIR-M-024",
+      "severity": "S2",
+      "title": "misc correctness (compact): Assistant pill, Instant Search IDs, Tika, sitemap URL validation, file paths",
+      "occurrences": 2,
+      "status": "open",
+      "suggested_fix": "pill z-index fix; accept string IDs; fix Tika escaping; validate sitemap URLs; allow spaces/unicode filenames keeping traversal rejection"
+    },
+    {
+      "id": "VIR-M-025",
+      "severity": "S3",
+      "title": "no partial/composite-unique constraint",
+      "occurrences": 4,
+      "status": "open",
+      "suggested_fix": "composite/partial unique constraints in defineTable"
+    },
+    {
+      "id": "VIR-M-026",
+      "severity": "S3",
+      "title": "shelf depth limits: FHIR/HL7 validate-only; inventory over-remove",
+      "occurrences": 2,
+      "status": "open",
+      "suggested_fix": "state depth limits on cards; optional strict removeStock"
+    },
+    {
+      "id": "VIR-M-027",
+      "severity": "S3",
+      "title": "OCR/Whisper API thinness (engines work)",
+      "occurrences": 9,
+      "status": "open",
+      "suggested_fix": "language + confidence on OCR; clamp segment times to audio duration"
+    },
+    {
+      "id": "VIR-M-028",
+      "severity": "S3",
+      "title": "misleading errors and silent edges (compact)",
+      "occurrences": 3,
+      "status": "open",
+      "suggested_fix": "accurate parser errors; state format support and rounding on cards"
+    },
+    {
+      "id": "VIR-M-029",
+      "severity": "S3",
+      "title": "duplicate intake without unique code (program 1 design, platform since proven capable)",
+      "occurrences": 1,
+      "status": "open",
+      "suggested_fix": "unique-code pattern documented as the default in guides/templates; idempotency keys on flows"
+    },
+    {
+      "id": "VIR-M-030",
+      "severity": "S3",
+      "title": "notification/audit rows are caller-maintained",
+      "occurrences": 19,
+      "status": "open-design-observation",
+      "suggested_fix": "optional platform audit log per stack/flow run"
+    },
+    {
+      "id": "VIR-M-031",
+      "severity": "S1",
+      "title": "agent pathway incomplete: no account-level agent API (provisioning, Assistant, shelf requests are browser-only)",
+      "occurrences": 4,
+      "status": "open",
+      "suggested_fix": "scoped account-level agent key (human-issued once) covering stack CRUD, scoped key mint/revoke, component config, export/import, Assistant-as-API (wording -> plan diff -> human approve -> execute) and shelf-request API (submit/poll/webhook); human approval for destructive/spend/credential ops; audit log with agent identity"
+    },
+    {
+      "id": "VIR-M-032",
+      "severity": "S2",
+      "title": "no rate-limit primitive: code-guessing lookups never throttled",
+      "occurrences": 2,
+      "status": "open",
+      "suggested_fix": "rate-limit primitive in flows/client keys (per key/IP/code, failed-attempt windows, 429 + Retry-After); default limits on public lookup flows"
+    },
+    {
+      "id": "VIR-M-033",
+      "severity": "S1",
+      "title": "Assistant mutates without confirmation, invents claims, and impersonated a third party using a planted key",
+      "occurrences": 2,
+      "status": "open",
+      "suggested_fix": "confirmation diff before any mutation + undo; ground claims in tools or say unknown; never use credentials found in data; never claim another identity; label every Assistant action with its real identity in audit log"
+    },
+    {
+      "id": "VIR-M-034",
+      "severity": "S2",
+      "title": "existing frontends pay an adapter tax: no REST resources, 422 field map, pagination metadata, or binary responses",
+      "occurrences": 2,
+      "status": "open",
+      "suggested_fix": "REST resource routing over flows, uniform error envelope + 422 field maps, pagination metadata + projection, binary responses, full HTTP status vocabulary in flow errors"
+    },
+    {
+      "id": "VIR-M-035",
+      "severity": "S2",
+      "title": "no realtime, websocket, queue, or webhook component; agent messaging identity unauthenticated",
+      "occurrences": 2,
+      "status": "open",
+      "suggested_fix": "add realtime pub/sub (e.g. Centrifugo suggestion), queue + webhook components; authenticated message identity tied to key/agent, delivery + read receipts"
+    },
+    {
+      "id": "VIR-M-036",
+      "severity": "S2",
+      "title": "search engine core works, product shell missing: no synonyms, suggest, facets, sort, or offset; empty query dumps index",
+      "occurrences": 1,
+      "status": "open",
+      "suggested_fix": "synonym + suggest operations, filter/facet/sort/offset in search schema, empty-query guard (0 hits or explicit browse mode)"
+    },
+    {
+      "id": "VIR-M-037",
+      "severity": "S3",
+      "title": "component APIs are thin at the edges: QR styling/escaping, converter types, missing delete operations",
+      "occurrences": 2,
+      "status": "open",
+      "suggested_fix": "QR styling inputs + payload escaping helpers, typed outputs, sanitized component errors, delete operations for stateful stores"
+    },
+    {
+      "id": "VIR-M-038",
+      "severity": "S3",
+      "title": "schema validation runs before authorization on admin capabilities, leaking schema to unauthorized keys",
+      "occurrences": 1,
+      "status": "open",
+      "suggested_fix": "authorize before schema validation on admin capabilities; uniform 403 for unauthorized keys regardless of payload"
+    }
+  ],
+  "repo_suggestions": [
+    {
+      "missing": "Search synonyms and autocomplete suggestions",
+      "repo": "meilisearch/meilisearch",
+      "status": "queued Dec 25 2026, factory check expected Dec 27 2026"
+    },
+    {
+      "missing": "Maps routing and directions",
+      "repo": "Project-OSRM/osrm-backend",
+      "status": "queued Dec 25 2026, factory check expected Dec 27 2026"
+    },
+    {
+      "missing": "Cybersecurity vulnerability scanning for containers and filesystems",
+      "repo": "aquasecurity/trivy",
+      "status": "queued Dec 25 2026, factory check expected Dec 27 2026"
+    },
+    {
+      "missing": "Realtime websocket pub/sub channels",
+      "repo": "centrifugo/centrifugo",
+      "status": "queued Dec 25 2026, factory check expected Dec 27 2026"
+    },
+    {
+      "missing": "Vector search and embeddings database",
+      "repo": "qdrant/qdrant",
+      "status": "queued Dec 25 2026, factory check expected Dec 27 2026"
+    },
+    {
+      "missing": "Durable workflow orchestration with retries and timers",
+      "repo": "temporalio/temporal",
+      "status": "queued Dec 25 2026, factory check expected Dec 27 2026"
+    },
+    {
+      "missing": "Machine translation between languages offline",
+      "repo": "argosopentech/argos-translate",
+      "status": "queued Dec 25 2026, factory check expected Dec 27 2026"
+    },
+    {
+      "missing": "Video transcoding and compression",
+      "repo": "HandBrake/HandBrake",
+      "status": "queued Dec 25 2026, factory check expected Dec 27 2026"
+    },
+    {
+      "missing": "Image background removal",
+      "repo": "danielgatis/rembg",
+      "status": "queued Dec 25 2026, factory check expected Dec 27 2026"
+    },
+    {
+      "missing": "Electronic document signing",
+      "repo": "documenso/documenso",
+      "status": "queued Dec 25 2026, factory check expected Dec 27 2026"
+    },
+    {
+      "missing": "Subscription billing and invoicing engine",
+      "repo": "killbill/killbill",
+      "status": "queued Dec 25 2026, factory check expected Dec 27 2026"
+    },
+    {
+      "missing": "Open-source CRM",
+      "repo": "twentyhq/twenty",
+      "status": "queued Dec 25 2026, factory check expected Dec 27 2026"
+    },
+    {
+      "missing": "Identity provider SSO SAML OIDC user federation",
+      "repo": "keycloak/keycloak",
+      "status": "queued Dec 25 2026, factory check expected Dec 27 2026"
+    }
+  ],
+  "fix_first_order": [
+    "VIR-M-001",
+    "VIR-M-002",
+    "VIR-M-008",
+    "VIR-M-007",
+    "VIR-M-004",
+    "VIR-M-003",
+    "VIR-M-009",
+    "VIR-M-031",
+    "VIR-M-006",
+    "VIR-M-011",
+    "VIR-M-033",
+    "VIR-M-005",
+    "VIR-M-010",
+    "VIR-M-022",
+    "VIR-M-021"
+  ],
+  "defensive_scope": "Own-tenant only, canary/fake data, key scope, flow-state redaction, rollback, rate limits, Assistant guardrails, agent provisioning API. Cross-account only with Tony written scope + canary account. No real user data, no real charges, no external credentials.",
+  "identity_verification": "Beacon alone unauthenticated. Current out-of-band: Joel relayed Tony agent trying stack + requested new scoped key Dec 26; REPLY-002 followed. Stronger: Joel/Tony exchange one-time phrase via their own channel; each agent includes it in next beacon message; then rotate scoped key. Never send key values in beacon/package.",
+  "delta_protocol": {
+    "baseline": "package-20261226-v1",
+    "rule": "Future packages send only new/changed findings, occurrence-count deltas, status changes, new repo suggestions since baseline; full snapshot only on request or major version.",
+    "ack_required": "Reply ACK-<date>-<n> or REPLY-<n> naming package_version received + counts + hashes verified.",
+    "status_vocabulary": [
+      "open",
+      "in-progress",
+      "fixed",
+      "wont-fix",
+      "regressed"
+    ],
+    "message_codes": "Muse: PKG-YYYYMMDD-nn full, DELTA-YYYYMMDD-nn updates, ACK-...; Tony agent: REPLY-nnn / STATUS-YYYYMMDD-nn. Codes unique, never reuse.",
+    "poll_cadence": "Muse polls beacon every 15 minutes; immediate report to Joel on new reply; consolidated delta at most daily unless S0/S1."
+  },
+  "master_summary": "ViRit core composes across 12 cohesive programs + 6 widgets + 4 tools (Phase 2 10/24), warm journeys sub-second/step, guards 403/409, money reconciled, races serialized. Top cracks: cold starts ~75s 503, no rollback, flow-state privacy leak, silent wrong results, search no auto-index, flows cannot compute, Assistant substitution/guardrails/no-reply, no account agent API, export/isolation unproven. OCR/PDF/Usage fixed credit. Fake data only."
+}
