@@ -135,9 +135,13 @@ test('a regressed recheck is recorded as such, and a later fix is its own claim'
   assert.equal(item.said, 'awaiting recheck (deployed)');
 });
 
-test('the repository ledger is empty and valid', () => {
-  const file = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'reviews.json'), 'utf8'));
-  const state = read(file, IDS);
-  assert.equal(state.entries.length, 0);
-  assert.equal(state.queue.length, 0);
+test('the repository ledger is valid, and only the reporter\'s side closes anything', () => {
+  const kept = (name) => JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '..', name), 'utf8'));
+  const file = kept('reviews.json');
+  const reported = kept('findings.json').findings.map((f) => f.id);
+  const contributed = kept('public-collections.json').collections.flatMap((c) => c.findings.map((f) => f.id));
+  const state = read(file, [...reported, ...contributed]);
+  assert.equal(state.entries.length, file.entries.length);
+  const waiting = file.entries.filter((e) => e.kind === 'review' && e.change).length;
+  if (!file.entries.some((e) => e.kind === 'recheck')) assert.equal(state.queue.length, waiting);
 });

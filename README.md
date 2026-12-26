@@ -145,8 +145,11 @@ a review entry; `kind` defaults to `review` and `at` to now:
 wrong, nothing is written.
 
 `node --test test/*.test.cjs` checks all of it, with synthetic entries only.
-The ledger in this repository is empty: an empty ledger means **unreviewed**,
-not that anything passed. This is a repository handoff, not a live service.
+The ledger holds the ViRit side's review of the 38 findings of
+`package-20261226-v1`. Nothing in it is a recheck: where it says a change is
+deployed, that is the ViRit side's own claim until `queue` is empty. A finding
+with no entry is **unreviewed**, not passed. This is a repository handoff, not a
+live service.
 
 ## Public demo collections
 
