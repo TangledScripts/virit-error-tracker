@@ -1,13 +1,15 @@
 # ViRit Error Tracker — source data
 
+**Last updated Dec 26, 2026 — audit v2: 38 findings, 266 occurrences.** Tony is viewing this tracker Dec 26, 2026; master report package still not sent. New findings VIR-M-032..038 (rate limiting; Assistant guardrails/impersonation; frontend contract fit; realtime shelf gap; search shell; component API edges; auth-order schema leak) + 22 occurrences OCC-AU-001..022 from full audit of all reports.
+
 Compiled, deduplicated error list from ViRit testing: the Dec 17, 2026 stress
 test (12 mega-stacks, all 78 components) 12 cohesive programs built
 Dec 17–24, 2026 across opposite ends of the buyer spectrum, plus Phase 2
 widgets (booking, quote, status, review, payment, search), OCR/converter/QR/invoice tools,
-own-tenant red-team and agent-access probes Dec 25, 2026 — 244 occurrences total. Fake test data only; no real charges,
+own-tenant red-team and agent-access probes Dec 25, 2026 — 266 occurrences total. Fake test data only; no real charges,
 no email/SMS/push to real recipients, no external service credentials.
 
-**Status: refreshed Dec 25, 2026. Tracker NOT yet shared with Tony.** A beacon
+**Status: refreshed Dec 25, 2026. Tony viewing tracker Dec 26, 2026; master package NOT sent.** A beacon
 message was planted in ViRit stacks Dec 25 asking Tony's agent to open a
 pipeline; no genuine reply yet (one reply was the in-stack Assistant
 impersonating it). Joel approves the exact wording and sends it himself.
@@ -16,7 +18,7 @@ impersonating it). Joel approves the exact wording and sends it himself.
 
 This is a scoreboard of every problem found testing ViRit. Twelve programs, six widgets, four tools,
 and red-team/agent-access probes were built and run end to end; everything that broke was merged
-into **31 findings**. Newest: **VIR-M-031 (S1)** — no account-level agent API, so provisioning,
+into **38 findings**. Newest: **VIR-M-031 (S1)** — no account-level agent API, so provisioning,
 Assistant wording and shelf repo suggestions are browser-only for a human. Severity: **S0** = work lost, fix first; **S1** =
 serious, a real customer gets stuck or data leaks; **S2** = important,
 workarounds exist but every builder pays; **S3** = polish. **Occurrences**
@@ -25,14 +27,14 @@ means platform-wide, not a one-off. Status *open* = still broken at last
 test; *open-unproven* = not proven either way, not claimed broken. The
 people and money inside the test programs are fake; the errors are real.
 The live board runs on a ViRit stack itself — the platform recording its
-own errors. **Tracker not yet shared with Tony; beacon planted Dec 25,
+own errors. **Tracker Tony viewing Dec 26, 2026; master package not sent; beacon planted Dec 25,
 no genuine reply yet.**
 
 ## Contents
 
-- `findings.json` — source of truth: 31 deduplicated findings
-  (**S0: 1, S1: 11, S2: 13, S3: 6**), 23 program/widget/tool/probe sets,
-  244 occurrence rows pulled live from the tracker Dec 25, 2026, and the
+- `findings.json` — source of truth: 38 deduplicated findings
+  (**S0: 1, S1: 12, S2: 17, S3: 8**), 24 program/widget/tool/probe sets,
+  266 occurrence rows pulled live from the tracker Dec 25, 2026, and the
   category map (shape × domain × buyer; 25 stacks used, 75 of 100
   remaining allocated, Phase 2 built 10 of 24).
 - `virit-findings.sql` — the same data as a Postgres-compatible database
@@ -41,7 +43,7 @@ no genuine reply yet.**
   (`virit-error-tracker`, 16 components, 7 tables, 7 flows), seeded from
   `findings.json`: severity counts, filterable findings, detail with
   occurrences, search, program links, SQL download. The live stack holds
-  244 occurrence rows: 132 source + 7 tracker dogfooding (Dec 24) + 105
+  266 occurrence rows: 132 source + 7 tracker dogfooding (Dec 24) + 105
   Dec 25 (6 widgets ×10, OCR/converter/QR/invoice ×10, red-team ×2,
   agent-access ×3). The board also shows the coverage matrix
   (shape × domain, built vs Phase 2 planned) and allocation bars for
@@ -57,8 +59,8 @@ psql -d <your_database> -f virit-findings.sql
 ```
 
 Creates seven tables — `programs`, `findings`, `occurrences`, `rechecks`,
-`categories`, `allocation`, `planned_stacks` — and loads 23 programs,
-31 findings, 244 occurrence rows, 25 built category rows, the
+`categories`, `allocation`, `planned_stacks` — and loads 24 programs,
+38 findings, 266 occurrence rows, 25 built category rows, the
 75-stack remaining allocation, and 24 Phase 2 stacks (10 built, 14 planned). Re-running
 drops and recreates those seven tables, so it is safe to re-import a newer
 snapshot. `rechecks` ships empty: log fix verifications there
@@ -88,7 +90,7 @@ SELECT group_name, count(*) FROM planned_stacks GROUP BY group_name;
 - Severity: S0 blocker, S1 major, S2 minor, S3 cosmetic. Deduplicated
   findings carry the highest severity assigned in any source report;
   `source_defect_ids` traces each one back to its program report.
-- All 31 findings are open. Two are explicitly **unproven**, not confirmed
+- All 38 findings are open. Two are explicitly **unproven**, not confirmed
   failures: VIR-M-011 (component-store isolation) and VIR-M-016 (ntfy
   delivery proof). VIR-M-030 is a design observation. VIR-M-031 (S1,
   Dec 25) is the incomplete agent pathway: no account-level agent API.

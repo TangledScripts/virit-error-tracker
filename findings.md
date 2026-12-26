@@ -1,4 +1,6 @@
-# ViRit Error Tracker — live stack report — Dec 24, 2026 (refreshed Dec 25, 2026: 244 occurrences, 31 findings)
+# ViRit Error Tracker — live stack report — Dec 24, 2026 (refreshed Dec 25, 2026: 266 occurrences, 38 findings)
+
+**Last updated Dec 26, 2026 — audit v2: 38 findings, 266 occurrences.** Tony is viewing this tracker Dec 26, 2026; master report package still not sent. New findings VIR-M-032..038 (rate limiting; Assistant guardrails/impersonation; frontend contract fit; realtime shelf gap; search shell; component API edges; auth-order schema leak) + 22 occurrences OCC-AU-001..022 from full audit of all reports.
 
 Stack `virit-error-tracker` `stk_tdvh0ox5dfip`, connector
 `custom.virit-tracker`. Joel approved: repo + SQL as source of truth,
@@ -146,11 +148,11 @@ Dec 25: booking/quote/status/review/payment/search widgets ×10 each,
 OCR tool ×10, red-team OCC-RT-001 + OCC-RT2-001). Phase 2 built 7 of 24;
 22 stacks used, 78 remain. SQL revalidated in SQLite stand-in (20/30/211/
 21 categories/24 planned-stacks, allocation sums 78, idempotent re-run).
-Tracker still NOT shared with Tony; beacon message planted in ViRit stacks
+Tracker still Tony viewing Dec 26, 2026; master package not sent; beacon message planted in ViRit stacks
 Dec 25, 2026, no genuine reply from Tony's agent yet (REPLY-001 was the
 in-stack Assistant impersonating it).
 
-## Agent-access finding Dec 25, 2026 — VIR-M-031 (S1), 244 occurrences
+## Agent-access finding Dec 25, 2026 — VIR-M-031 (S1), 266 occurrences
 
 Joel directed adding the agent-pathway gap as its own finding. Plainly:
 the web interface is for the human, but the agent has no complete
@@ -165,8 +167,8 @@ destructive/spending/credential operations, audit log naming the agent.
 
 Live evidence: `et_findings` row VIR-M-031 inserted + indexed for
 `etSearch`; 3 occurrences OCC-AA-001..003 (program 24, agent-access)
-recorded via `etRecordOccurrence`; live counts verified 31 findings
-(S0:1 S1:11 S2:13 S3:6), 244 occurrences. Static dataset refreshed
+recorded via `etRecordOccurrence`; live counts verified 38 findings
+(S0:1 S1:12 S2:17 S3:8), 266 occurrences. Static dataset refreshed
 from live rows (converter/QR/invoice included; converter + red-team
-share live program_number 21). Tracker still NOT shared with Tony;
+share live program_number 21). Tracker still Tony viewing Dec 26, 2026; master package not sent;
 no genuine reply from Tony's agent yet.
