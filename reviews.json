@@ -1,4 +1,5 @@
 {
-  "version": 1,
-  "events": []
+  "version": 2,
+  "note": "Append-only. A review is the ViRit side's conclusion; a recheck is the reporter's own check of a named revision. Names are attribution, not authenticated identity.",
+  "entries": []
 }
